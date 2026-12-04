@@ -31,9 +31,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright Chromium
-        run: npx playwright install chromium --with-deps
-
+      # 直接用 runner 內建的 Google Chrome（channel: chrome），不另外下載瀏覽器；
+      # 之前 --with-deps 裝系統套件很慢，超過 10 分鐘被取消。
       - name: Run automation
         env:
           MANYCHAT_API_TOKEN: ${{ secrets.MANYCHAT_API_TOKEN }}

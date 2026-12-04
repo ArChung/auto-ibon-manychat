@@ -5,10 +5,9 @@ import { fileURLToPath } from "url";
 
 export async function uploadToIbon(pdfPath) {
   const absolutePath = path.resolve(pdfPath);
-  const isCI = !!process.env.CI;
   const browser = await chromium.launch({
     headless: process.env.HEADLESS !== "false",
-    channel: isCI ? undefined : "chrome",
+    channel: "chrome", // 本機與 GitHub runner 都用已安裝的 Google Chrome
   });
 
   const page = await browser.newPage();
