@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   upload-and-update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest 換成 26.04 後 Playwright 裝不起來（2026-11 起）
     timeout-minutes: 10
 
     steps:
@@ -45,8 +45,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f qrcode.png
-          git diff --cached --quiet || git commit -m "update qrcode.png"
+          git add -f qrcode.png ibon.json
+          git diff --cached --quiet || git commit -m "update qrcode"
           git push
 
       - name: Upload error screenshot

@@ -42,7 +42,17 @@ async function run() {
       console.log(`\n--- Attempt ${attempt}/${maxRetries} ---`);
 
       const { code, expiry } = await uploadToIbon(pdfPath);
-      await updateBotField(code, expiry);
+      // 給 maychat 的著色本 QR code 網頁讀（https://maychat.until5000.workers.dev/coloring）
+      fs.writeFileSync(
+        "ibon.json",
+        JSON.stringify({ code, expiry, updated_at: new Date().toISOString() }, null, 2) + "\n"
+      );
+      // ManyChat 停用後就不設 MANYCHAT_API_TOKEN，這步自動跳過；更新失敗也不影響網頁
+      if (process.env.MANYCHAT_API_TOKEN) {
+        await updateBotField(code, expiry).catch((e) =>
+          console.warn(`ManyChat update skipped: ${e.message}`)
+        );
+      }
 
       console.log(`\nSuccess! ibon code: ${code}, expiry: ${expiry}`);
 
